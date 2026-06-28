@@ -1,0 +1,28 @@
+# Vendored dependency, installed via `dark-siren-setup`. Its nested .git/ was stripped (it now
+# carries no history of its own) so it tracks as plain files here -- needed to actually transfer
+# darksirens/ between clusters via this repo rather than leaving it as a submodule gitlink.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Editors / notebooks
+.ipynb_checkpoints/
+.claude/
+
+# Large generated run artifacts (data, checkpoints, logs). Currently tracked in full (repo is
+# private and total content is well under GitHub's 1GB/100MB-per-file limits) to make it easy
+# to move outputs/ between clusters. Uncomment to go back to tracking structure only.
+# /outputs/**/store/
+# /outputs/**/store.sync/
+# /outputs/**/*.ckpt
+# /outputs/legacy_lightning_logs/
+# /mock_obs/*.npy
+# /mcmc/ (was /mcmc_results/ -- folder since renamed to mcmc/)
+
+# /plots/ rule removed: no top-level plots/ folder exists anymore (plots now live under
+# outputs/<run_name>/plots_<N>/, already tracked above).

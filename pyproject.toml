@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dark-siren-sbi"
+version = "0.1.0"
+description = "Simulation-based inference of H0/Omega_m from ET dark-siren catalogs with swyft"
+requires-python = ">=3.9"
+dependencies = [
+    "swyft==0.4.5",
+    "torch",
+    "pytorch-lightning==1.9.5",
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyyaml",
+    "joblib",
+    "matplotlib",
+    "getdist",
+    "scikit-learn",
+    "astropy",
+    "tqdm",
+]
+
+# darksirens/ is a vendored, separately git-managed sibling checkout (gitignored
+# here) of https://gitlab.com/matmartinelli/darksirens.git, flattened so its
+# package source sits directly at darksirens/ instead of darksirens/darksirens/.
+# It must already exist on disk before `pip install -e .` -- there's no
+# auto-clone step. Listed here as a normal package so one `pip install -e .`
+# covers both it and dark_siren_sbi.
+[tool.setuptools]
+packages = [
+    "dark_siren_sbi",
+    "darksirens",
+    "darksirens.cosmology",
+    "darksirens.events",
+    "darksirens.survey",
+    "darksirens.wavemodelling",
+]
+
+[tool.setuptools.package-dir]
+dark_siren_sbi = "src/dark_siren_sbi"
+darksirens = "darksirens"
+"darksirens.cosmology" = "darksirens/cosmology"
+"darksirens.events" = "darksirens/events"
+"darksirens.survey" = "darksirens/survey"
+"darksirens.wavemodelling" = "darksirens/wavemodelling"
+
+[tool.setuptools.package-data]
+darksirens = [
+    "events/*.dat",
+    "events/*.txt",
+    "survey/*.dat",
+    "mock_data/*.npy",
+    "notebooks/bounds/*.txt",
+]

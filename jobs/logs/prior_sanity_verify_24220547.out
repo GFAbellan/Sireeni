@@ -1,0 +1,158 @@
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+Testing 2043 parameter points (2000 random)...
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/abellan/.local/lib/python3.12/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+[Parallel(n_jobs=32)]: Done   8 tasks      | elapsed:   29.2s
+[Parallel(n_jobs=32)]: Done  21 tasks      | elapsed:   36.6s
+[Parallel(n_jobs=32)]: Done  34 tasks      | elapsed:   42.5s
+[Parallel(n_jobs=32)]: Done  49 tasks      | elapsed:   50.2s
+[Parallel(n_jobs=32)]: Done  64 tasks      | elapsed:   59.9s
+[Parallel(n_jobs=32)]: Done  81 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=32)]: Done  98 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=32)]: Done 117 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=32)]: Done 136 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=32)]: Done 157 tasks      | elapsed:  1.7min
+[Parallel(n_jobs=32)]: Done 178 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=32)]: Done 201 tasks      | elapsed:  2.0min
+[Parallel(n_jobs=32)]: Done 224 tasks      | elapsed:  2.1min
+[Parallel(n_jobs=32)]: Done 249 tasks      | elapsed:  2.3min
+[Parallel(n_jobs=32)]: Done 274 tasks      | elapsed:  2.5min
+[Parallel(n_jobs=32)]: Done 301 tasks      | elapsed:  2.7min
+[Parallel(n_jobs=32)]: Done 328 tasks      | elapsed:  2.8min
+[Parallel(n_jobs=32)]: Done 357 tasks      | elapsed:  3.0min
+[Parallel(n_jobs=32)]: Done 386 tasks      | elapsed:  3.3min
+[Parallel(n_jobs=32)]: Done 417 tasks      | elapsed:  3.5min
+[Parallel(n_jobs=32)]: Done 448 tasks      | elapsed:  3.8min
+[Parallel(n_jobs=32)]: Done 481 tasks      | elapsed:  4.0min
+[Parallel(n_jobs=32)]: Done 514 tasks      | elapsed:  4.3min
+[Parallel(n_jobs=32)]: Done 549 tasks      | elapsed:  4.5min
+[Parallel(n_jobs=32)]: Done 584 tasks      | elapsed:  4.7min
+[Parallel(n_jobs=32)]: Done 621 tasks      | elapsed:  4.9min
+[Parallel(n_jobs=32)]: Done 658 tasks      | elapsed:  5.2min
+[Parallel(n_jobs=32)]: Done 697 tasks      | elapsed:  5.4min
+[Parallel(n_jobs=32)]: Done 736 tasks      | elapsed:  5.7min
+[Parallel(n_jobs=32)]: Done 777 tasks      | elapsed:  6.0min
+[Parallel(n_jobs=32)]: Done 818 tasks      | elapsed:  6.3min
+[Parallel(n_jobs=32)]: Done 861 tasks      | elapsed:  6.6min
+[Parallel(n_jobs=32)]: Done 904 tasks      | elapsed:  6.9min
+[Parallel(n_jobs=32)]: Done 949 tasks      | elapsed:  7.3min
+[Parallel(n_jobs=32)]: Done 994 tasks      | elapsed:  7.5min
+[Parallel(n_jobs=32)]: Done 1041 tasks      | elapsed:  7.9min
+[Parallel(n_jobs=32)]: Done 1088 tasks      | elapsed:  8.2min
+[Parallel(n_jobs=32)]: Done 1137 tasks      | elapsed:  8.5min
+[Parallel(n_jobs=32)]: Done 1186 tasks      | elapsed:  8.8min
+[Parallel(n_jobs=32)]: Done 1237 tasks      | elapsed:  9.2min
+[Parallel(n_jobs=32)]: Done 1288 tasks      | elapsed:  9.6min
+[Parallel(n_jobs=32)]: Done 1341 tasks      | elapsed: 10.1min
+[Parallel(n_jobs=32)]: Done 1394 tasks      | elapsed: 10.5min
+[Parallel(n_jobs=32)]: Done 1449 tasks      | elapsed: 10.8min
+[Parallel(n_jobs=32)]: Done 1504 tasks      | elapsed: 11.3min
+[Parallel(n_jobs=32)]: Done 1561 tasks      | elapsed: 11.7min
+[Parallel(n_jobs=32)]: Done 1618 tasks      | elapsed: 12.0min
+[Parallel(n_jobs=32)]: Done 1677 tasks      | elapsed: 12.4min
+[Parallel(n_jobs=32)]: Done 1736 tasks      | elapsed: 12.9min
+[Parallel(n_jobs=32)]: Done 1797 tasks      | elapsed: 13.2min
+[Parallel(n_jobs=32)]: Done 1858 tasks      | elapsed: 13.6min
+[Parallel(n_jobs=32)]: Done 1921 tasks      | elapsed: 14.0min
+[Parallel(n_jobs=32)]: Done 2043 out of 2043 | elapsed: 15.4min finished
+[ISSUE] random_170: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.20095521894978924, 'h0': 70.65531851181137, 'z_m': 2.32086310077866, 'a': 2.1235051692874083, 'b': 2.185097426219496}
+        diagnostics: {'Nabh_exp': np.float64(-22803.442252445333), 'Npbh_exp': np.float64(6.382821381746982e-08), 'norm_ABH': np.float64(4.696198445046147e-10), 'MRligoABH': np.float64(46846401951.342354)}
+[ISSUE] random_316: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.2184315149537354, 'h0': 75.57230864104079, 'z_m': 2.08727774739382, 'a': 2.136745097838364, 'b': 2.1675324397810294}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(6.737344253842035e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-720550563277.5164)}
+[ISSUE] random_348: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.269606890759308, 'h0': 73.05858353219801, 'z_m': 1.7803315021012118, 'a': 2.1500279413869334, 'b': 2.2196493718624284}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(7.719228970596442e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-747047566469.7424)}
+[ISSUE] random_405: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.38635620200208376, 'h0': 71.43060766320832, 'z_m': 2.308601043249996, 'a': 2.0069122854440296, 'b': 2.0677640238567196}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.363505066759231e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-17016725765.676228)}
+[ISSUE] random_494: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.43222880959828924, 'h0': 60.67268384559871, 'z_m': 2.4355824343396932, 'a': 2.201508879993834, 'b': 2.22686749939796}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.977567021343785e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-141584779177.77493)}
+[ISSUE] random_587: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.31229289022690765, 'h0': 64.93706428196592, 'z_m': 2.5909172605772106, 'a': 1.7847971963883862, 'b': 1.8298044707748051}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(8.457425092476133e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-45991218370.790306)}
+[ISSUE] random_607: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.38307078266263883, 'h0': 75.38664082611218, 'z_m': 2.4737819206110556, 'a': 1.7126194359000606, 'b': 1.7588426619585626}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.289908151407104e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-306133881521.3146)}
+[ISSUE] random_710: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.28470156679708375, 'h0': 66.34841201813597, 'z_m': 2.1838150175587456, 'a': 2.2051829867324404, 'b': 2.237878831368513}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(8.020954508589917e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-398057816678.3015)}
+[ISSUE] random_935: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.2027176869083913, 'h0': 65.87018231975236, 'z_m': 1.8899448542266528, 'a': 1.9361617120752628, 'b': 2.026185547008491}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(6.453408069132178e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-823814811555.0721)}
+[ISSUE] random_967: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.3614604316782056, 'h0': 68.31085898678592, 'z_m': 2.2611006325430694, 'a': 2.099755607542366, 'b': 2.1372568105289753}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.092303879945438e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-16075352310.599426)}
+[ISSUE] random_1066: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.2853371454665944, 'h0': 72.68545112456164, 'z_m': 2.1160425439944275, 'a': 2.105735031020061, 'b': 2.1634581088157376}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(7.981013397649181e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-60507778578.64978)}
+[ISSUE] random_1189: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.2575507222294711, 'h0': 61.64232203955929, 'z_m': 2.1869074468942236, 'a': 2.1893129813727907, 'b': 2.221947628848903}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(7.596912173636394e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-3095971043.6034927)}
+[ISSUE] random_1439: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.3628184489893972, 'h0': 60.77326535281831, 'z_m': 2.093291674921221, 'a': 2.015941547691121, 'b': 2.1029443105178114}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.182959397644565e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-6867036623.434202)}
+[ISSUE] random_1585: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.344478632392071, 'h0': 75.9514900732241, 'z_m': 1.9091608863884417, 'a': 2.152605134968101, 'b': 2.235607677655606}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(8.808923878758852e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-34453275170.54755)}
+[ISSUE] random_1767: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.35417279975882254, 'h0': 60.18385822565691, 'z_m': 2.353782735997654, 'a': 1.7313398934111333, 'b': 1.7962051838242525}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.07887630735779e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-19200940655.076344)}
+[ISSUE] random_1873: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.3038967220273065, 'h0': 65.8278970431019, 'z_m': 2.4109580980573035, 'a': 2.129179778723508, 'b': 2.159544933325469}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(8.32474509505446e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-143681227794.79947)}
+[ISSUE] random_1995: Ntot=0.0 issues=['Ntot == 0 (all-zero hard histogram)', 'soft histogram all zero'] params={'omega_m': 0.43268324583279216, 'h0': 74.60285961951017, 'z_m': 2.2798708931254956, 'a': 1.6710057979506803, 'b': 1.7373277192700627}
+        diagnostics: {'Nabh_exp': np.float64(0.0), 'Npbh_exp': np.float64(9.838954421255951e-08), 'norm_ABH': 0, 'MRligoABH': np.float64(-666687402500.3044)}
+
+2026/2043 points OK, 17 with issues
+Ntot range over OK points: min=313 max=172607 median=14728
