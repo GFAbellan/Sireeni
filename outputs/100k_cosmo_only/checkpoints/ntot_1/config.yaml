@@ -63,5 +63,5 @@ training:
   max_epochs: -1
   accelerator: auto
 mcmc_overlay:
-  chain_path: null
+  chain_path: auto
   ignore_rows: 0.3
