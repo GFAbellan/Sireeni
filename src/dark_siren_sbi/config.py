@@ -80,6 +80,11 @@ class HistogramConfig:
     n_bins: int = 200
     log_dl_min: float = 2.0
     log_dl_max: float = 5.5
+    # Fractional-distance-error axis for the joint (dL, sigma_dL/dL) 2D soft histogram
+    # (network.analysis_mode == "ntot_shape"); unused for ntot mode.
+    n_frac_bins: int = 5
+    log_frac_min: float = -2.5
+    log_frac_max: float = -0.3
 
 
 @dataclasses.dataclass
@@ -93,7 +98,6 @@ class SimulationConfig:
 class NetworkConfig:
     analysis_mode: str = "ntot_shape"  # ntot | ntot_shape -- what data feeds the network
     feature_mode: str = "shared"  # shared | split -- how compressed features feed the estimators
-    train_on: str = "soft"  # hard | soft -- only affects ntot_shape mode
     lr: float = 2.3156353918540087e-4
     weight_decay: float = 2.4805278439245882e-6
     num_features: int = 8  # output width of the compression MLP -- used only if feature_mode == shared

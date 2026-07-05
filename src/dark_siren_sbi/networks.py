@@ -35,8 +35,8 @@ class DarkSirenNetwork(swyft.AdamWReduceLROnPlateau, swyft.SwyftModule):
 
     Two independent config knobs control the architecture:
     - analysis_mode selects which graph nodes feed forward(): "ntot" uses A['Ntot'] only;
-      "ntot_shape" concatenates A[histogram_key] with A['Ntot']. This also sets the
-      OnlineStandardizingLayer size (1 vs n_bins + 1).
+      "ntot_shape" concatenates the flattened 2D (dL, sigma_dL/dL) joint soft histogram
+      with A['Ntot'] -- flatten + normalize + MLP on the (n_bins * n_frac_bins + 1)-dim vector.
     - feature_mode selects how the compressed features feed the two LogRatioEstimators:
       "split" reshapes them into num_feat_param features per parameter before concatenating
       per marginal (mirrors Network_Ntot); "shared" feeds the same compressed vector to both
@@ -51,7 +51,7 @@ class DarkSirenNetwork(swyft.AdamWReduceLROnPlateau, swyft.SwyftModule):
     added automatically.
     """
 
-    def __init__(self, net_config: NetworkConfig, n_bins: int, param_names: list):
+    def __init__(self, net_config: NetworkConfig, n_bins: int, n_frac_bins: int, param_names: list):
         super().__init__()
         if net_config.analysis_mode not in ("ntot", "ntot_shape"):
             raise ValueError(f"Unsupported analysis_mode: {net_config.analysis_mode!r}")
@@ -59,17 +59,22 @@ class DarkSirenNetwork(swyft.AdamWReduceLROnPlateau, swyft.SwyftModule):
             raise ValueError(f"Unsupported feature_mode: {net_config.feature_mode!r}")
         self.analysis_mode = net_config.analysis_mode
         self.feature_mode = net_config.feature_mode
-        self.histogram_key = "histogram" if net_config.train_on == "hard" else "soft_histogram"
+        self.histogram_key = "soft_histogram_2d" if self.analysis_mode == "ntot_shape" else None
         self.learning_rate = net_config.lr
         self._weight_decay = net_config.weight_decay
         self.param_names = list(param_names)
         self.num_params = len(self.param_names)
+        self.n_frac_bins = n_frac_bins
+        self.n_bins = n_bins
         # Whether any inferred parameter comes from the "astro" graph node, i.e. whether
         # forward() needs to concatenate B["astro"] onto B["z"] before passing it on.
         self.has_astro = any(name not in COSMO_PARAM_NAMES for name in self.param_names)
         self.marginals = list(itertools.combinations(range(self.num_params), 2))
 
-        norm_size = n_bins + 1 if self.analysis_mode == "ntot_shape" else 1
+        if self.analysis_mode == "ntot_shape":
+            norm_size = n_bins * n_frac_bins + 1
+        else:  # ntot
+            norm_size = 1
         self.norm = swyft.networks.OnlineStandardizingLayer(torch.Size([norm_size]), epsilon=1e-20)
 
         if self.feature_mode == "split":
@@ -131,9 +136,14 @@ class DarkSirenNetwork(swyft.AdamWReduceLROnPlateau, swyft.SwyftModule):
     def forward(self, A, B):
         if self.analysis_mode == "ntot":
             s = A["Ntot"].unsqueeze(1).float()
-        else:  # ntot_shape
-            s = torch.cat([A[self.histogram_key].float(), A["Ntot"].unsqueeze(1).float()], dim=1)
-        s = self.norm(s)
+            s = self.norm(s)
+        else:  # ntot_shape: flattened 2D (dL, sigma_dL/dL) histogram + Ntot
+            hist = A[self.histogram_key].float().flatten(start_dim=1)
+            s = torch.cat([hist, A["Ntot"].unsqueeze(1).float()], dim=1)
+            s = self.norm(s)
+            if self.training:
+                self.norm._mean = self.norm._mean.detach()
+                self.norm._M2 = self.norm._M2.detach()
         s = self.sequential(s)
 
         z = torch.cat([B["z"], B["astro"]], dim=-1) if self.has_astro else B["z"]
@@ -152,7 +162,12 @@ class DarkSirenNetwork(swyft.AdamWReduceLROnPlateau, swyft.SwyftModule):
 
 
 def build_network(config: RunConfig) -> DarkSirenNetwork:
-    return DarkSirenNetwork(config.network, config.histogram.n_bins, inferred_param_names(config))
+    return DarkSirenNetwork(
+        config.network,
+        config.histogram.n_bins,
+        config.histogram.n_frac_bins,
+        inferred_param_names(config),
+    )
 
 
 def load_network_from_checkpoint(config: RunConfig, checkpoint_path) -> DarkSirenNetwork:
@@ -162,5 +177,6 @@ def load_network_from_checkpoint(config: RunConfig, checkpoint_path) -> DarkSire
         str(checkpoint_path),
         net_config=config.network,
         n_bins=config.histogram.n_bins,
+        n_frac_bins=config.histogram.n_frac_bins,
         param_names=inferred_param_names(config),
     )

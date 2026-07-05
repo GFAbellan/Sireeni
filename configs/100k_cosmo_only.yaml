@@ -1,0 +1,80 @@
+run_name: 100k_cosmo_only
+seed: 0
+cosmo:
+  omega_m:
+  - 0.2
+  - 0.45
+  h0:
+  - 60
+  - 76
+astro:
+  nu: null
+  z_m: null
+  a: null
+  b: null
+fiducial:
+  omega_m: 0.32
+  h0: 67.0
+  nu: 0.178
+  z_m: 2.0
+  a: 2.37
+  b: 1.8
+  abh_mass: 7
+  add_pop_iii: true
+  md: false
+darksirens_specs:
+  survey: ET-D
+  z_min: 0.001
+  z_max: 10
+  tobs: 1
+  snr_min: 12
+  include_lensing: false
+  data_spread: true
+mock_observation:
+  path: mock_obs/dataset_mcmc/FIDIII_mock_catalog.txt
+  format: dl_dlerror_txt
+  generate_from_fiducial: false
+histogram:
+  n_bins: 200
+  log_dl_min: 2.0
+  log_dl_max: 5.5
+  n_frac_bins: 5
+  log_frac_min: -2.5
+  log_frac_max: -0.3
+simulation:
+  n_samples: 100000
+  n_jobs: 70
+  batch_size: 64
+# --- ntot_shape network (active) ---
+network:
+  analysis_mode: ntot_shape
+  feature_mode: split
+  lr: 6.8e-5
+  weight_decay: 0.0
+  num_feat_param: 2
+  n_layers: 1
+  first_hidden_dim: 384
+  width_ratio: 0.8036605941258195
+  dropout_rate: 0.2
+  num_blocks: 4
+# --- ntot network (commented) ---
+# network:
+#   analysis_mode: ntot
+#   feature_mode: split
+#   lr: 1.16e-4
+#   weight_decay: 0.0
+#   num_feat_param: 1
+#   n_layers: 1
+#   first_hidden_dim: 64
+#   width_ratio: 0.893655174889312
+#   dropout_rate: 0.2
+#   num_blocks: 4
+training:
+  batch_size: 64
+  num_workers: 3
+  val_fraction: 0.2
+  max_epochs: -1
+  accelerator: auto
+mcmc_overlay:
+  chain_path: null
+  ignore_rows: 0.3

@@ -27,6 +27,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--max-epochs", type=int, default=None, help="Override training.max_epochs")
+    parser.add_argument("--slot", type=str, default=None, help="Force a specific slot name (e.g. ntot_shape_3) instead of auto-incrementing")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -46,8 +47,11 @@ def main() -> None:
     )
 
     run_dir = paths.run_dir(config.run_name)
-    slot = paths.next_checkpoint_slot(config.run_name, config.network.analysis_mode)
+    slot = args.slot or paths.next_checkpoint_slot(config.run_name, config.network.analysis_mode)
     csv_logger = CSVLogger(str(run_dir), name="csv_logs", version=slot)
+    # CSVLogger with a string version doesn't pre-create its log_dir; PL's save_hparams_to_yaml
+    # checks for the directory before the first log() call creates it via experiment.__init__.
+    Path(csv_logger.log_dir).mkdir(parents=True, exist_ok=True)
     trainer = swyft.SwyftTrainer(
         accelerator=resolve_accelerator(config.training),
         devices=1,

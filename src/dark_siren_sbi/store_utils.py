@@ -4,6 +4,7 @@ import os
 
 import swyft
 from joblib import Parallel, delayed
+from joblib.externals.loky import get_reusable_executor
 
 from dark_siren_sbi.config import RunConfig
 from dark_siren_sbi.simulator import DarkSirenSimulator
@@ -55,5 +56,11 @@ def fill_store_parallel(config: RunConfig, store_path, store_sync_path) -> swyft
             delayed(_simulate_chunk)() for _ in range(config.simulation.n_jobs)
         )
         store = swyft.ZarrStore(str(store_path), sync_path=str(store_sync_path))
+        # loky reuses the same worker processes across loop iterations by default; on long
+        # runs (100k+ samples) per-call memory growth inside compute_GWmock's dependencies
+        # (e.g. astropy/scipy caches) accumulates within those long-lived workers until the
+        # job's memory budget is exceeded. Killing the pool here forces fresh workers next
+        # iteration, bounding per-worker memory to one chunk's worth of calls.
+        get_reusable_executor().shutdown(kill_workers=True)
 
     return store.get_sample_store()

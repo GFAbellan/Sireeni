@@ -27,4 +27,4 @@ export PATH="/sw/arch/RHEL9/EB_production/2024/software/Anaconda3/2024.06-1/bin:
 
 CONFIG="${1:-configs/nbin200_100k_cosmo_astro.yaml}"
 N_TRIALS="${2:-30}"
-python3.12 scripts_test/hparam_search.py --config "$CONFIG" --n-trials "$N_TRIALS"
+python3.12 scripts_test/hparam_search.py --config "$CONFIG" --n-trials "$N_TRIALS" "${@:3}"

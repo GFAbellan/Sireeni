@@ -10,6 +10,36 @@ from scipy import stats
 from dark_siren_sbi.config import RunConfig
 
 
+def _soft_dl_weights(dL: np.ndarray, sigma_dL: np.ndarray, bins_logdL: np.ndarray) -> np.ndarray:
+    """(n_events, n_dL_bins) per-event Gaussian-CDF soft bin weights (errors are
+    gaussian in dL, not log_dL)."""
+    dL_bins = 10**bins_logdL
+    cdf_upper = stats.norm.cdf(dL_bins[1:], loc=dL[:, None], scale=sigma_dL[:, None])
+    cdf_lower = stats.norm.cdf(dL_bins[:-1], loc=dL[:, None], scale=sigma_dL[:, None])
+    return cdf_upper - cdf_lower
+
+
+def _joint_soft_histogram(
+    dL: np.ndarray, sigma_dL: np.ndarray, bins_logdL: np.ndarray, bins_logfrac: np.ndarray
+) -> np.ndarray:
+    """(n_frac_bins, n_dL_bins) joint histogram: soft-binned in dL (same kernel as
+    _soft_dl_weights), hard-binned in log10(sigma_dL/dL). Keeps the per-event
+    distance/precision correlation that summing straight to a 1D dL histogram
+    discards. Events with log10(sigma_dL/dL) outside the bin range land in the
+    nearest edge bin."""
+    dl_weights = _soft_dl_weights(dL, sigma_dL, bins_logdL)
+    log_frac = np.log10(sigma_dL / dL)
+    frac_idx = np.clip(np.digitize(log_frac, bins_logfrac) - 1, 0, len(bins_logfrac) - 2)
+
+    n_frac_bins = len(bins_logfrac) - 1
+    joint = np.zeros((n_frac_bins, dl_weights.shape[1]), dtype=np.float32)
+    for f in range(n_frac_bins):
+        sel = frac_idx == f
+        if sel.any():
+            joint[f] = dl_weights[sel].sum(axis=0)
+    return joint
+
+
 class DarkSirenSimulator(swyft.Simulator):
     """swyft.Simulator for the ET dark-siren forward model.
 
@@ -46,6 +76,9 @@ class DarkSirenSimulator(swyft.Simulator):
 
         self.bins_logdL = np.linspace(
             config.histogram.log_dl_min, config.histogram.log_dl_max, config.histogram.n_bins + 1
+        )
+        self.bins_logfrac = np.linspace(
+            config.histogram.log_frac_min, config.histogram.log_frac_max, config.histogram.n_frac_bins + 1
         )
 
     def get_darksirens_data(self, z, astro=None):
@@ -84,36 +117,25 @@ class DarkSirenSimulator(swyft.Simulator):
             data = compute_GWmock(cosmopars, progenitor, ABHpars, PBHpars, specs)
         return data.mock["z"], data.mock["dL"], data.mock["dL_error"]
 
-    def get_histogram(self, z, astro=None):
-        # Hard histogram in log_dL. Caches dL/sigma_dL for get_soft_histogram, which
-        # swyft calls right after this in the same build() pass (same ordering the
-        # notebook and plot_soft_histogram_scan.py rely on).
+    def get_Ntot(self, z, astro=None):
+        # Fetches darksirens data, caches dL/sigma_dL for get_soft_histogram_2d, returns Ntot.
         _, dL_all, sigma_dL_all = self.get_darksirens_data(z, astro)
         self.dL = np.asarray(dL_all, dtype=np.float32)
         self.sigma_dL = np.asarray(sigma_dL_all, dtype=np.float32)
-        log_dL = np.log10(self.dL)
-        counts_dL_perbin, _ = np.histogram(log_dL, bins=self.bins_logdL, density=False)
-        return counts_dL_perbin
+        return np.int64(len(self.dL))
 
-    def get_soft_histogram(self, z):
-        # Soft histogram in dL (errors are gaussian in dL, not log_dL).
-        dL_bins = 10 ** self.bins_logdL
-        cdf_upper = stats.norm.cdf(dL_bins[1:], loc=self.dL[:, None], scale=self.sigma_dL[:, None])
-        cdf_lower = stats.norm.cdf(dL_bins[:-1], loc=self.dL[:, None], scale=self.sigma_dL[:, None])
-        return (cdf_upper - cdf_lower).sum(axis=0)
-
-    def get_Ntot(self, histogram):
-        return histogram.sum()
+    def get_soft_histogram_2d(self, Ntot):
+        # Ntot argument ensures get_Ntot (the data fetch) runs first via swyft's graph.
+        return _joint_soft_histogram(self.dL, self.sigma_dL, self.bins_logdL, self.bins_logfrac)
 
     def build(self, graph):
         z = graph.node("z", self.sample_z)
         if self.sample_astro is not None:
             astro = graph.node("astro", self.sample_astro)
-            histogram = graph.node("histogram", self.get_histogram, z, astro)
+            Ntot = graph.node("Ntot", self.get_Ntot, z, astro)
         else:
-            histogram = graph.node("histogram", self.get_histogram, z)
-        graph.node("soft_histogram", self.get_soft_histogram, z)
-        graph.node("Ntot", self.get_Ntot, histogram)
+            Ntot = graph.node("Ntot", self.get_Ntot, z)
+        graph.node("soft_histogram_2d", self.get_soft_histogram_2d, Ntot)
 
 
 def make_mock_observation(config: RunConfig, simulator: DarkSirenSimulator):
@@ -125,15 +147,14 @@ def make_mock_observation(config: RunConfig, simulator: DarkSirenSimulator):
             return np.load(mock_cfg.path, allow_pickle=True).item()
         if mock_cfg.format == "dl_dlerror_txt":
             dL_mcmc, dL_error_mcmc = np.loadtxt(mock_cfg.path, usecols=(0, 1), unpack=True, skiprows=1)
-            bins_logdL = simulator.bins_logdL
-            log_dL_mcmc = np.log10(dL_mcmc)
-            hist_mcmc, _ = np.histogram(log_dL_mcmc, bins=bins_logdL, density=False)
-            dL_bins = 10 ** bins_logdL
-            cdf_upper = stats.norm.cdf(dL_bins[1:], loc=dL_mcmc[:, None], scale=dL_error_mcmc[:, None])
-            cdf_lower = stats.norm.cdf(dL_bins[:-1], loc=dL_mcmc[:, None], scale=dL_error_mcmc[:, None])
-            soft_hist_mcmc = (cdf_upper - cdf_lower).sum(axis=0)
+            soft_hist_2d_mcmc = _joint_soft_histogram(
+                dL_mcmc, dL_error_mcmc, simulator.bins_logdL, simulator.bins_logfrac
+            )
             return swyft.Sample(
-                dict(histogram=hist_mcmc, soft_histogram=soft_hist_mcmc, Ntot=hist_mcmc.sum())
+                dict(
+                    soft_histogram_2d=soft_hist_2d_mcmc,
+                    Ntot=np.int64(len(dL_mcmc)),
+                )
             )
         raise ValueError(f"Unknown mock_observation.format: {mock_cfg.format!r}")
 

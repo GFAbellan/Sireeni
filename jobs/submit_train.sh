@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=darksiren-train
-#SBATCH --partition=gpu_a100
+#SBATCH --partition=gpu_h100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --gpus=1
@@ -25,4 +25,4 @@ module load 2024
 export PATH="/sw/arch/RHEL9/EB_production/2024/software/Anaconda3/2024.06-1/bin:$PATH"
 
 CONFIG="${1:-configs/default.yaml}"
-python3.12 scripts/train.py --config "$CONFIG"
+python3.12 scripts/train.py --config "$CONFIG" "${@:2}"

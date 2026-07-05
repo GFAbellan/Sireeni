@@ -32,14 +32,14 @@ _MCMC_CHAIN_BY_MODE = {
     "ntot_shape": "mcmc/mcmc_full/chain",
     "ntot": "mcmc/mcmc_number/chain",
 }
-# getdist smoothing tuned per-chain in the source notebook (different MCMC chains
-# have different sample density/noise characteristics); ignore_rows is the only
-# setting that happens to be constant across both.
 _MCMC_SMOOTH_BY_MODE = {
     "ntot_shape": {"smooth_scale_1D": 0.9, "smooth_scale_2D": 0.8},
     "ntot": {"smooth_scale_1D": 10, "smooth_scale_2D": 2},
 }
-_MODE_TITLE = {"ntot_shape": "Number + shape", "ntot": "Number"}
+_MODE_TITLE = {
+    "ntot_shape": "Number + shape",
+    "ntot": "Number",
+}
 COLOR_SWYFT = "green"
 COLOR_MCMC = "purple"
 
