@@ -343,6 +343,7 @@ def plot_corner_mode(config: RunConfig, checkpoint_path, output_path):
 def plot_coverage_mode(config: RunConfig, checkpoint_path, output_path):
     import matplotlib.pyplot as plt
 
+    setup_latex_style()
     network = load_network_from_checkpoint(config, checkpoint_path)
     network.eval()
 
@@ -385,6 +386,7 @@ def plot_coverage_mode(config: RunConfig, checkpoint_path, output_path):
         axes[i].tick_params(axis="both", which="minor", direction="in", labelsize=13, size=2)
         axes[i].yaxis.set_major_locator(plt.MaxNLocator(4))
 
+    fig.suptitle(_MODE_TITLE[config.network.analysis_mode], fontsize=22, y=1.01)
     plt.tight_layout()
     plt.savefig(output_path, bbox_inches="tight")
     plt.close(fig)
