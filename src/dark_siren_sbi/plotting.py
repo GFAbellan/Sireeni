@@ -37,6 +37,10 @@ _MCMC_SMOOTH_BY_MODE = {
     "ntot": {"smooth_scale_1D": 10, "smooth_scale_2D": 2},
 }
 _MODE_TITLE = {
+    "ntot_shape": "Number + shape (SBI)",
+    "ntot": "Number",
+}
+_COVERAGE_TITLE = {
     "ntot_shape": "Number + shape",
     "ntot": "Number",
 }
@@ -177,8 +181,8 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
     # parameters also inferred (N_plot > 2) there's a large unused upper-right triangle
     # to use instead, and more panels to fit, so both get bumped up.
     has_astro = N_plot > 2
-    fontsize_tick = 16
-    label_fontsize = 24 if has_astro else 18
+    fontsize_tick = 20
+    label_fontsize = 28 if has_astro else 18
     plot_pars = [_GETDIST_PARNAME.get(name, name) for name in param_names]
     marginals = list(itertools.combinations(range(N_plot), 2))
     bounds = param_bounds(config)
@@ -192,7 +196,7 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
         fig=fig,
         bins=100,
         smooth=1.0 if has_astro else 0.66,
-        linewidth=1.5,
+        linewidth=2.5,
         truth=truth,
         labels=corner_labels,
         label_args={"fontsize": label_fontsize, "labelpad": 10},
@@ -200,12 +204,21 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
         cmap=None,
         color=COLOR_SWYFT,
     )
+    # Set linewidths for diagonal panels: 2.5 for density curves, 1.5 for red truth lines.
+    import matplotlib.colors as _mcolors
+    for i in range(N_plot):
+        for line in axes[i, i].lines:
+            rgba = _mcolors.to_rgba(line.get_color())
+            if rgba[0] > 0.8 and rgba[1] < 0.2 and rgba[2] < 0.2:  # red → truth line
+                line.set_linewidth(1.5)
+            else:
+                line.set_linewidth(2.5)
 
     for i in range(N_plot):
         axes[i, i].minorticks_on()
-        axes[i, i].tick_params(axis="both", which="major", direction="in", labelsize=fontsize_tick, size=4)
+        axes[i, i].tick_params(axis="both", which="major", direction="in", labelsize=fontsize_tick, size=6)
         axes[i, i].tick_params(
-            axis="both", which="minor", direction="in", labelsize=fontsize_tick, size=2, left=False
+            axis="both", which="minor", direction="in", labelsize=fontsize_tick, size=3, left=False
         )
         if mcmc_samples is not None:
             getdist_plotter.plot_1d(
@@ -222,8 +235,8 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
 
     for i, j in marginals:
         axes[j, i].minorticks_on()
-        axes[j, i].tick_params(axis="both", which="major", direction="in", labelsize=fontsize_tick, size=4)
-        axes[j, i].tick_params(axis="both", which="minor", direction="in", labelsize=fontsize_tick, size=2)
+        axes[j, i].tick_params(axis="both", which="major", direction="in", labelsize=fontsize_tick, size=6)
+        axes[j, i].tick_params(axis="both", which="minor", direction="in", labelsize=fontsize_tick, size=3)
         if mcmc_samples is not None:
             getdist_plotter.plot_2d(
                 mcmc_samples,
@@ -244,18 +257,18 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
 
     for i in range(N_plot):
         axes[N_plot - 1, i].tick_params(
-            axis="both", which="major", direction="out", labelsize=fontsize_tick, rotation=0, size=4
+            axis="both", which="major", direction="out", labelsize=fontsize_tick, rotation=0, size=6
         )
         axes[N_plot - 1, i].tick_params(
-            axis="both", which="minor", direction="out", labelsize=fontsize_tick, rotation=0, size=2
+            axis="both", which="minor", direction="out", labelsize=fontsize_tick, rotation=0, size=3
         )
         axes[N_plot - 1, i].minorticks_on()
     for i in range(1, N_plot):
         axes[i, 0].tick_params(
-            axis="both", which="major", direction="out", labelsize=fontsize_tick, rotation=0, size=4
+            axis="both", which="major", direction="out", labelsize=fontsize_tick, rotation=0, size=6
         )
         axes[i, 0].tick_params(
-            axis="both", which="minor", direction="out", labelsize=fontsize_tick, rotation=0, size=2
+            axis="both", which="minor", direction="out", labelsize=fontsize_tick, rotation=0, size=3
         )
         axes[i, 0].minorticks_on()
 
@@ -268,22 +281,12 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
 
     labels = ["SBI", "Analytical"] if mcmc_samples is not None else ["SBI"]
     colors = [COLOR_SWYFT, COLOR_MCMC] if mcmc_samples is not None else [COLOR_SWYFT]
-    lines = [Line2D([0], [0], color=c, linewidth=1.5, linestyle="-") for c in colors]
+    lines = [Line2D([0], [0], color=c, linewidth=2.5, linestyle="-") for c in colors]
     if has_astro:
         # Plenty of blank (upper-right-triangle) panels to spare with astro params
-        # included; put the title near the top of that triangle and the legend
-        # further down and to the right of it, both inside the figure instead of
-        # floating above it.
+        # included; put the title near the top of that triangle.
+        # Legend is omitted: the title already identifies the analysis.
         title_box = axes[0, N_plot - 2].get_position()
-        legend_box = axes[min(1, N_plot - 2), N_plot - 1].get_position()
-        fig.legend(
-            lines,
-            labels,
-            loc="center",
-            bbox_to_anchor=(legend_box.x0 + legend_box.width / 2, legend_box.y0 + legend_box.height / 2),
-            fontsize=28,
-            frameon=False,
-        )
         fig.text(
             title_box.x0 + title_box.width / 2,
             title_box.y0 + title_box.height / 2,
@@ -293,6 +296,16 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
             ha="center",
             va="center",
         )
+        if mcmc_samples is not None:
+            legend_box = axes[min(1, N_plot - 2), N_plot - 1].get_position()
+            fig.legend(
+                lines,
+                labels,
+                loc="center",
+                bbox_to_anchor=(legend_box.x0 + legend_box.width / 2, legend_box.y0 + legend_box.height / 2),
+                fontsize=28,
+                frameon=False,
+            )
     else:
         plt.legend(lines, labels, loc=(0.15, 1.6), fontsize=20, frameon=False)
         fig.suptitle(mode_title, fontsize=24, color="black", y=0.95)
@@ -386,7 +399,7 @@ def plot_coverage_mode(config: RunConfig, checkpoint_path, output_path):
         axes[i].tick_params(axis="both", which="minor", direction="in", labelsize=13, size=2)
         axes[i].yaxis.set_major_locator(plt.MaxNLocator(4))
 
-    fig.suptitle(_MODE_TITLE[config.network.analysis_mode], fontsize=22, y=1.01)
+    fig.suptitle(_COVERAGE_TITLE[config.network.analysis_mode], fontsize=22, y=0.98)
     plt.tight_layout()
     plt.savefig(output_path, bbox_inches="tight")
     plt.close(fig)

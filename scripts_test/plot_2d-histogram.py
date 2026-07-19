@@ -66,7 +66,7 @@ def plot_catalog(dL: np.ndarray, sigma_dL: np.ndarray, output: str) -> None:
     ax.set_ylabel(r"$\log_{10}(\sigma_{d_L}/d_L)$", fontsize=18, labelpad=10)
     ax.tick_params(axis="both", which="major", labelsize=14)
     ax.yaxis.set_major_locator(plt.MaxNLocator(nbins=5))
-    ax.set_title("Full catalogue", fontsize=17, pad=10)
+    ax.set_title("Full catalogue", fontsize=22, pad=10)
     plt.tight_layout()
     _save(output)
 
@@ -97,7 +97,7 @@ def plot_2d_histogram(hist_2d: np.ndarray, sim: DarkSirenSimulator, config: RunC
 
     ax.set_yscale("log")
     ax.set_ylim(bottom=1e0, top=1e3)
-    ax.set_title("Summary statistic", fontsize=17, pad=10)
+    ax.set_title("Summary statistic", fontsize=22, pad=10)
     ax.set_xlabel(r"$\log_{10}(d_L/\rm{Mpc})$", fontsize=16, labelpad=10)
     ax.set_ylabel(r"$\rm{Counts}$", fontsize=18, labelpad=10)
     ax.set_xlim([bins_logdL[0], bins_logdL[-1]])

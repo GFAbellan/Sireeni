@@ -55,9 +55,9 @@ def _plot_2d(
 
     if truth is not None:
         if parname1 in truth.keys():
-            ax.axvline(truth[parname1], color="r", lw=1.0, zorder=10, ls=(1, (5, 1)))
+            ax.axvline(truth[parname1], color="r", lw=1.5, zorder=10, ls=(1, (5, 1)))
         if parname2 in truth.keys():
-            ax.axhline(truth[parname2], color="r", lw=1.0, zorder=10, ls=(1, (5, 1)))
+            ax.axhline(truth[parname2], color="r", lw=1.5, zorder=10, ls=(1, (5, 1)))
         if parname1 in truth.keys() and parname2 in truth.keys():
             ax.scatter([truth[parname1]], [truth[parname2]], c="r", marker=".", s=100)
 
