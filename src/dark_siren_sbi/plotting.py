@@ -7,6 +7,7 @@ import numpy as np
 import swyft
 import swyft.plot.plot  # noqa: F401 -- ensures the submodule attribute path resolves below
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from scipy import stats
 
 from dark_siren_sbi import paths
@@ -21,7 +22,7 @@ from dark_siren_sbi.config import (
 )
 from dark_siren_sbi.networks import load_network_from_checkpoint
 from dark_siren_sbi.simulator import DarkSirenSimulator, make_mock_observation
-from dark_siren_sbi.swyft_patches import apply_patches
+from dark_siren_sbi.swyft_patches import apply_patches, set_swyft_filled
 
 # getdist chain parameter-name convention for the existing cosmo-only MCMC chains
 # (mcmc/mcmc_full, mcmc/mcmc_number); astro parameters have no established chain yet,
@@ -37,15 +38,24 @@ _MCMC_SMOOTH_BY_MODE = {
     "ntot": {"smooth_scale_1D": 10, "smooth_scale_2D": 2},
 }
 _MODE_TITLE = {
-    "ntot_shape": "Number + shape (SBI)",
+    "ntot_shape": "Number + Shape (SBI)",
+    "ntot": "Number",
+}
+_MODE_TITLE_MCMC = {
+    "ntot_shape": "Number + Shape",
     "ntot": "Number",
 }
 _COVERAGE_TITLE = {
-    "ntot_shape": "Number + shape",
+    "ntot_shape": "Number + Shape",
     "ntot": "Number",
 }
-COLOR_SWYFT = "green"
-COLOR_MCMC = "purple"
+COLOR_SWYFT = "limegreen"
+COLOR_SWYFT_LEGEND = "limegreen"
+COLOR_MCMC = "indigo"
+# Colors for _plot_corner_grid (ntot_shape / cosmo+astro)
+COLOR_SWYFT_GRID = "limegreen"    # SBI when MCMC overlay present (non-filled)
+COLOR_SWYFT_GRID_FIDUCIAL = "green"   # SBI when no MCMC overlay (filled)
+COLOR_MCMC_GRID = "indigo"
 
 
 def setup_latex_style():
@@ -145,9 +155,10 @@ def _plot_single_panel(predictions, config: RunConfig, mcmc_samples, getdist_plo
             colors=[COLOR_MCMC],
             lws=[1.5],
             alphas=[1.0],
+            filled=True,
             lims=[bounds[0, 0], bounds[0, 1], bounds[1, 0], bounds[1, 1]],
         )
-        labels = ["SBI", "Analytical"]
+        labels = ["SBI", "HBI"]
         colors = [COLOR_SWYFT, COLOR_MCMC]
 
     ax.set_xlabel(r"$\Omega_m$", fontsize=18, labelpad=20)
@@ -158,8 +169,14 @@ def _plot_single_panel(predictions, config: RunConfig, mcmc_samples, getdist_plo
     for spine in ax.spines.values():
         spine.set_linewidth(1.5)
 
-    lines = [Line2D([0], [0], color=c, linewidth=1.5, linestyle="-") for c in colors]
-    ax.legend(lines, labels, fontsize=16, frameon=False, loc="upper right")
+    handles = []
+    for c in colors:
+        lc = COLOR_SWYFT_LEGEND if c == COLOR_SWYFT else c
+        if c == COLOR_MCMC:
+            handles.append(Patch(facecolor=lc, edgecolor=lc))
+        else:
+            handles.append(Line2D([0], [0], color=lc, linewidth=1.5, linestyle="-"))
+    ax.legend(handles[::-1], labels[::-1], fontsize=16, frameon=True, loc="upper right")
     ax.set_title("Number", fontsize=20, pad=15)
 
     plt.savefig(output_path, bbox_inches="tight")
@@ -182,28 +199,31 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
     # to use instead, and more panels to fit, so both get bumped up.
     has_astro = N_plot > 2
     fontsize_tick = 20
-    label_fontsize = 28 if has_astro else 18
+    label_fontsize = 28 if has_astro else 21
     plot_pars = [_GETDIST_PARNAME.get(name, name) for name in param_names]
     marginals = list(itertools.combinations(range(N_plot), 2))
     bounds = param_bounds(config)
     corner_labels = param_labels(config)
     truth = dict(zip(param_names, param_fiducial(config)))
 
+    sbi_color = COLOR_SWYFT_GRID_FIDUCIAL if mcmc_samples is None else COLOR_SWYFT_GRID
+    set_swyft_filled(mcmc_samples is None)
     fig, axes = plt.subplots(N_plot, N_plot, figsize=(3.5 * N_plot, 3.5 * N_plot))
     swyft.plot_corner(
         predictions,
         param_names,
         fig=fig,
         bins=100,
-        smooth=1.0 if has_astro else 0.66,
+        smooth=(1.3 if mcmc_samples is None else 1.0) if has_astro else 0.66,
         linewidth=2.5,
         truth=truth,
         labels=corner_labels,
         label_args={"fontsize": label_fontsize, "labelpad": 10},
         contours_1d=False,
         cmap=None,
-        color=COLOR_SWYFT,
+        color=sbi_color,
     )
+    set_swyft_filled(False)
     # Set linewidths for diagonal panels: 2.5 for density curves, 1.5 for red truth lines.
     import matplotlib.colors as _mcolors
     for i in range(N_plot):
@@ -225,8 +245,8 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
                 mcmc_samples,
                 plot_pars[i],
                 ax=axes[i, i],
-                colors=[COLOR_MCMC],
-                lws=[1.5],
+                colors=[COLOR_MCMC_GRID],
+                lws=[2.5],
                 alphas=[1.0],
                 normalized="False",
                 no_ylabel="True",
@@ -243,9 +263,10 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
                 plot_pars[i],
                 plot_pars[j],
                 ax=axes[j, i],
-                colors=[COLOR_MCMC],
+                colors=[COLOR_MCMC_GRID],
                 lws=[1.5],
                 alphas=[1.0],
+                filled=True,
                 lims=[bounds[i, 0], bounds[i, 1], bounds[j, 0], bounds[j, 1]],
             )
 
@@ -279,13 +300,17 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
         for spine in axes[i, i].spines.values():
             spine.set_linewidth(1.5)
 
-    labels = ["SBI", "Analytical"] if mcmc_samples is not None else ["SBI"]
-    colors = [COLOR_SWYFT, COLOR_MCMC] if mcmc_samples is not None else [COLOR_SWYFT]
-    lines = [Line2D([0], [0], color=c, linewidth=2.5, linestyle="-") for c in colors]
+    labels = ["HBI", "SBI"] if mcmc_samples is not None else ["SBI"]
+    if mcmc_samples is not None:
+        grid_handles = [
+            Patch(facecolor=COLOR_MCMC_GRID, edgecolor=COLOR_MCMC_GRID),
+            Line2D([0], [0], color=sbi_color, linewidth=2.5, linestyle="-"),
+        ]
+    else:
+        grid_handles = [Patch(facecolor=sbi_color, edgecolor=sbi_color, alpha=0.7)]
     if has_astro:
         # Plenty of blank (upper-right-triangle) panels to spare with astro params
         # included; put the title near the top of that triangle.
-        # Legend is omitted: the title already identifies the analysis.
         title_box = axes[0, N_plot - 2].get_position()
         fig.text(
             title_box.x0 + title_box.width / 2,
@@ -299,16 +324,16 @@ def _plot_corner_grid(predictions, config: RunConfig, mcmc_samples, getdist_plot
         if mcmc_samples is not None:
             legend_box = axes[min(1, N_plot - 2), N_plot - 1].get_position()
             fig.legend(
-                lines,
+                grid_handles,
                 labels,
                 loc="center",
                 bbox_to_anchor=(legend_box.x0 + legend_box.width / 2, legend_box.y0 + legend_box.height / 2),
                 fontsize=28,
-                frameon=False,
+                frameon=True,
             )
     else:
-        plt.legend(lines, labels, loc=(0.15, 1.6), fontsize=20, frameon=False)
-        fig.suptitle(mode_title, fontsize=24, color="black", y=0.95)
+        axes[0, N_plot - 1].legend(grid_handles, labels, loc="upper right", fontsize=20, frameon=True)
+        fig.suptitle(mode_title, fontsize=26, color="black", y=0.95)
 
     # getdist's overlay adds unwanted ticks/labels in the middle subplots; strip them.
     if mcmc_samples is not None:
@@ -350,7 +375,8 @@ def plot_corner_mode(config: RunConfig, checkpoint_path, output_path):
     if mode == "ntot" and len(inferred_param_names(config)) == 2:
         _plot_single_panel(predictions, config, mcmc_samples, getdist_plotter, output_path)
     else:
-        _plot_corner_grid(predictions, config, mcmc_samples, getdist_plotter, _MODE_TITLE[mode], output_path)
+        title = _MODE_TITLE_MCMC[mode] if mcmc_samples is not None else _MODE_TITLE[mode]
+        _plot_corner_grid(predictions, config, mcmc_samples, getdist_plotter, title, output_path)
 
 
 def plot_coverage_mode(config: RunConfig, checkpoint_path, output_path):

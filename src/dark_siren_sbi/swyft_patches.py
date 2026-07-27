@@ -5,6 +5,12 @@ import swyft.plot.plot as _swyft_plot_module
 from swyft.plot.plot import _get_HDI_thresholds, get_pdf
 
 _applied = False
+_swyft_filled = False
+
+
+def set_swyft_filled(filled: bool):
+    global _swyft_filled
+    _swyft_filled = filled
 
 
 def _plot_2d(
@@ -43,6 +49,21 @@ def _plot_2d(
         ax = plt.gca()
 
     levels = sorted(_get_HDI_thresholds(counts, cred_level=cred_level))
+    if _swyft_filled:
+        ax.contourf(
+            counts.T,
+            extent=[xbins.min(), xbins.max(), ybins.min(), ybins.max()],
+            levels=[levels[1], counts.max()],
+            colors=[color],
+            alpha=0.35,
+        )
+        ax.contourf(
+            counts.T,
+            extent=[xbins.min(), xbins.max(), ybins.min(), ybins.max()],
+            levels=[levels[2], counts.max()],
+            colors=[color],
+            alpha=0.35,
+        )
     ax.contour(
         counts.T,
         extent=[xbins.min(), xbins.max(), ybins.min(), ybins.max()],
