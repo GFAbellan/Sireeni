@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dark-siren-sbi"
+name = "sireeni"
 version = "0.1.0"
 description = "Simulation-based inference from ET dark-siren catalogs"
 requires-python = ">=3.9"
@@ -26,10 +26,10 @@ dependencies = [
 # darksirens/ is a local copy of https://gitlab.com/gantinoz/darksirens_hbi/
 # included directly in this repo (so git clone is all you need, no separate
 # install). Listed here so that `pip install -e .` makes it importable alongside
-# dark_siren_sbi.
+# sireeni.
 [tool.setuptools]
 packages = [
-    "dark_siren_sbi",
+    "sireeni",
     "darksirens",
     "darksirens.cosmology",
     "darksirens.events",
@@ -38,7 +38,7 @@ packages = [
 ]
 
 [tool.setuptools.package-dir]
-dark_siren_sbi = "src/dark_siren_sbi"
+sireeni = "src/sireeni"
 darksirens = "darksirens"
 "darksirens.cosmology" = "darksirens/cosmology"
 "darksirens.events" = "darksirens/events"

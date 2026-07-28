@@ -18,9 +18,9 @@ from pathlib import Path
 import swyft
 from pytorch_lightning.loggers import CSVLogger
 
-from dark_siren_sbi import paths
-from dark_siren_sbi.config import load_config, resolve_accelerator, save_config
-from dark_siren_sbi.networks import build_network
+from sireeni import paths
+from sireeni.config import load_config, resolve_accelerator, save_config
+from sireeni.networks import build_network
 
 
 def main() -> None:

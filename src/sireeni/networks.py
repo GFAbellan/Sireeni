@@ -6,7 +6,7 @@ import swyft
 import torch
 import torch.nn as nn
 
-from dark_siren_sbi.config import COSMO_PARAM_NAMES, NetworkConfig, RunConfig, inferred_param_names
+from sireeni.config import COSMO_PARAM_NAMES, NetworkConfig, RunConfig, inferred_param_names
 
 
 def build_compression_layers(first_hidden_dim, n_layers, width_ratio, dropout_rate, output_dim):

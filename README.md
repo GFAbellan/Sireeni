@@ -1,4 +1,4 @@
-# dark-siren-sbi
+# Sireeni
 
 Simulation-based inference (SBI) pipeline to reconstruct cosmological and astrophysical parameters from Einstein Telescope dark-siren catalogs. It relies on [swyft](https://github.com/undark-lab/swyft) to perform Marginal Neural Ratio
 Estimation (MNRE) and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) package for the forward model (mock GW catalog generation).
@@ -20,7 +20,7 @@ pip install -e .
 
 ## Repository description
 
-- `src/dark_siren_sbi/` — the package: `simulator.py` (swyft.Simulator forward model),
+- `src/sireeni/` — the package: `simulator.py` (swyft.Simulator forward model),
   `networks.py` (MLP/network architectures), `plotting.py` (corner/loss/coverage plots),
   `store_utils.py` (joblib-parallel ZarrStore filling), `config.py` (YAML config schema),
   `swyft_patches.py` (patches to swyft to keep custom corner plot settings).
@@ -82,7 +82,7 @@ You will likely need to adapt the `#SBATCH` headers and module/environment setup
 
 ## Credit
 
-If you use the dark-siren-sbi package in your work, please cite the paper:
+If you use the Sireeni package in your work, please cite the paper:
 
 ```bibtex
 @article{darksirens_sbi,

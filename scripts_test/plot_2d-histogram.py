@@ -19,9 +19,9 @@ import os
 import matplotlib.pyplot as plt
 import numpy as np
 
-from dark_siren_sbi.config import AstroPriorConfig, RunConfig, load_config
-from dark_siren_sbi.plotting import setup_latex_style
-from dark_siren_sbi.simulator import DarkSirenSimulator
+from sireeni.config import AstroPriorConfig, RunConfig, load_config
+from sireeni.plotting import setup_latex_style
+from sireeni.simulator import DarkSirenSimulator
 
 
 

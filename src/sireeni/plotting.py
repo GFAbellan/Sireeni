@@ -10,8 +10,8 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from scipy import stats
 
-from dark_siren_sbi import paths
-from dark_siren_sbi.config import (
+from sireeni import paths
+from sireeni.config import (
     COSMO_PARAM_NAMES,
     RunConfig,
     inferred_param_names,
@@ -20,9 +20,9 @@ from dark_siren_sbi.config import (
     param_labels,
     resolve_accelerator,
 )
-from dark_siren_sbi.networks import load_network_from_checkpoint
-from dark_siren_sbi.simulator import DarkSirenSimulator, make_mock_observation
-from dark_siren_sbi.swyft_patches import apply_patches, set_swyft_filled
+from sireeni.networks import load_network_from_checkpoint
+from sireeni.simulator import DarkSirenSimulator, make_mock_observation
+from sireeni.swyft_patches import apply_patches, set_swyft_filled
 
 # getdist chain parameter-name convention for the existing cosmo-only MCMC chains
 # (mcmc/mcmc_full, mcmc/mcmc_number); astro parameters have no established chain yet,

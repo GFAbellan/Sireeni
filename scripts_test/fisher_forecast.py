@@ -15,8 +15,8 @@ A big marginalized/fixed ratio means the degeneracy is physical, not a training 
 Each simulator call takes ~10-20s (compute_GWmock), so this is meant to run as a SLURM job
 (see jobs/submit_fisher_forecast.sh) with many CPUs, not interactively.
 
-This is a one-off test script, not part of the dark_siren_sbi package -- everything it needs
-(prior_widths/simulate_many/etc., formerly src/dark_siren_sbi/fisher.py) lives in this file.
+This is a one-off test script, not part of the sireeni package -- everything it needs
+(prior_widths/simulate_many/etc., formerly src/sireeni/fisher.py) lives in this file.
 
 Usage:
     python scripts_test/fisher_forecast.py --config outputs/.../checkpoints/ntot_shape_1/config.yaml \\
@@ -31,9 +31,9 @@ import numpy as np
 from joblib import Parallel, delayed
 from scipy import stats
 
-from dark_siren_sbi import paths
-from dark_siren_sbi.config import RunConfig, inferred_param_names, load_config, param_bounds, param_fiducial
-from dark_siren_sbi.simulator import DarkSirenSimulator
+from sireeni import paths
+from sireeni.config import RunConfig, inferred_param_names, load_config, param_bounds, param_fiducial
+from sireeni.simulator import DarkSirenSimulator
 
 N_COSMO = 2  # theta = [omega_m, h0, <inferred astro params...>], cosmo always first
 

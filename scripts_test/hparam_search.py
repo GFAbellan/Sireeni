@@ -41,9 +41,9 @@ import swyft
 import torch
 from pytorch_lightning.callbacks import Callback
 
-from dark_siren_sbi import paths
-from dark_siren_sbi.config import load_config, resolve_accelerator, save_config
-from dark_siren_sbi.networks import build_network
+from sireeni import paths
+from sireeni.config import load_config, resolve_accelerator, save_config
+from sireeni.networks import build_network
 
 
 class PruningCallback(Callback):

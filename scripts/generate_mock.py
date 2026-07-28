@@ -21,8 +21,8 @@ from pathlib import Path
 
 import numpy as np
 
-from dark_siren_sbi.config import load_config
-from dark_siren_sbi.simulator import DarkSirenSimulator, make_mock_observation
+from sireeni.config import load_config
+from sireeni.simulator import DarkSirenSimulator, make_mock_observation
 
 
 def main() -> None:

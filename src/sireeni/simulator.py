@@ -7,7 +7,7 @@ import numpy as np
 import swyft
 from scipy import stats
 
-from dark_siren_sbi.config import RunConfig
+from sireeni.config import RunConfig
 
 
 def _soft_dl_weights(dL: np.ndarray, sigma_dL: np.ndarray, bins_logdL: np.ndarray) -> np.ndarray:

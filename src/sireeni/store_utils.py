@@ -6,8 +6,8 @@ import swyft
 from joblib import Parallel, delayed
 from joblib.externals.loky import get_reusable_executor
 
-from dark_siren_sbi.config import RunConfig
-from dark_siren_sbi.simulator import DarkSirenSimulator
+from sireeni.config import RunConfig
+from sireeni.simulator import DarkSirenSimulator
 
 
 def get_or_init_store(config: RunConfig, store_path, store_sync_path) -> swyft.ZarrStore:

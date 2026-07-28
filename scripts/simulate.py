@@ -9,9 +9,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from dark_siren_sbi import paths
-from dark_siren_sbi.config import load_config
-from dark_siren_sbi.store_utils import fill_store_parallel
+from sireeni import paths
+from sireeni.config import load_config
+from sireeni.store_utils import fill_store_parallel
 
 
 def main() -> None:

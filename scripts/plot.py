@@ -20,9 +20,9 @@ import copy
 import dataclasses
 from pathlib import Path
 
-from dark_siren_sbi import paths
-from dark_siren_sbi.config import load_config
-from dark_siren_sbi.plotting import plot_corner_mode, plot_coverage_mode, plot_loss_mode
+from sireeni import paths
+from sireeni.config import load_config
+from sireeni.plotting import plot_corner_mode, plot_coverage_mode, plot_loss_mode
 
 
 def _find_checkpoint(checkpoint_dir: Path) -> Path:
