@@ -1,7 +1,7 @@
 # dark-siren-sbi
 
 Simulation-based inference (SBI) pipeline to reconstruct cosmological and astrophysical parameters from Einstein Telescope dark-siren catalogs. It relies on [swyft](https://github.com/undark-lab/swyft) to perform marginal neural ratio
-estimation and the [darksirens](https://gitlab.com/matmartinelli/darksirens) package for the forward model (mock GW catalog generation).
+estimation and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) package for the forward model (mock GW catalog generation).
 
 ## Install
 
@@ -39,7 +39,7 @@ pip install -e .
 - `mock_obs/`, `mcmc/`, `plots/` — shared fixtures and comparison MCMC chains.
 - `jobs/` — reference SLURM scripts.
 - `darksirens/` — the vendored forward-model package, originally from
-  https://gitlab.com/matmartinelli/darksirens.git, flattened so the package source sits directly
+  https://gitlab.com/gantinoz/darksirens_hbi/, flattened so the package source sits directly
   at `darksirens/` (not `darksirens/darksirens/`, which is how it ships upstream) and tracked
   directly in this repo (its own git history was dropped) so it transfers as plain files via
   `git clone`. Carries local scipy 1.14+ compatibility patches on top of upstream — diff against
