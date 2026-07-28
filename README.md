@@ -7,7 +7,7 @@ estimation and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) pac
 
 The package requires Python ≥ 3.9. All dependencies (including `swyft==0.4.5` and
 `pytorch-lightning==1.9.5`) are declared in `pyproject.toml` and installed automatically.
-A CUDA-capable GPU is recommended for training but not required.
+A GPU is recommended for training but not required.
 
 `darksirens/` (the forward-model package, see below) is included directly in this repo,
 so `git clone` brings it along automatically — no separate setup step:
@@ -35,14 +35,14 @@ pip install -e .
   `checkpoints/<analysis_mode>_<N>/{*.ckpt, config.yaml}`, `csv_logs/<analysis_mode>_<N>/metrics.csv`,
   `plots_<N>/` (N is one past the highest existing slot for that run + analysis_mode, so retraining
   the same store with different settings never overwrites a previous checkpoint).
-- `mock_obs/` — mock observed data used as input to the inference.  
-— `mcmc/` - chains for comparison.
+- `mock_obs/` — mock observed data used as input to the inference.
+- `mcmc/` — MCMC chains for comparison.
 - `jobs/` — reference SLURM scripts.
 - `darksirens/` — a local copy of [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/),
   the forward model used to generate mock GW catalogs. Included directly in this repo so no
   separate installation is needed.
 
-## Running
+## Usage
 
 ```bash
 python scripts/simulate.py --config configs/<your_config>.yaml      # fill a ZarrStore (joblib-parallel)
@@ -79,3 +79,20 @@ sbatch jobs/submit_train.sh configs/<your_config>.yaml      # 1 GPU
 ```
 
 You will likely need to adapt the `#SBATCH` headers and module/environment setup to your cluster.
+
+## Credit
+
+If you use the dark-siren-sbi package in your work, please cite the paper:
+
+```bibtex
+@article{darksirens_sbi,
+  author = "Antinozzi G., Franco Abellán G., Sciotti D., Martinelli M.",
+  title = "{TBD}",
+  eprint = "TBD",
+  archivePrefix = "arXiv",
+  primaryClass = "astro-ph.CO",
+  year = "2026"
+}
+```
+
+Any questions or comments may be directed to g.francoabellan@gmail.com
