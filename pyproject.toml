@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dark-siren-sbi"
 version = "0.1.0"
-description = "Simulation-based inference of H0/Omega_m from ET dark-siren catalogs with swyft"
+description = "Simulation-based inference from ET dark-siren catalogs"
 requires-python = ">=3.9"
 dependencies = [
     "swyft==0.4.5",
@@ -23,12 +23,10 @@ dependencies = [
     "tqdm",
 ]
 
-# darksirens/ is a vendored, separately git-managed sibling checkout (gitignored
-# here) of https://gitlab.com/matmartinelli/darksirens.git, flattened so its
-# package source sits directly at darksirens/ instead of darksirens/darksirens/.
-# It must already exist on disk before `pip install -e .` -- there's no
-# auto-clone step. Listed here as a normal package so one `pip install -e .`
-# covers both it and dark_siren_sbi.
+# darksirens/ is a local copy of https://gitlab.com/gantinoz/darksirens_hbi/
+# included directly in this repo (so git clone is all you need, no separate
+# install). Listed here so that `pip install -e .` makes it importable alongside
+# dark_siren_sbi.
 [tool.setuptools]
 packages = [
     "dark_siren_sbi",

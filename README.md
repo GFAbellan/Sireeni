@@ -9,7 +9,7 @@ Requires Python ≥ 3.9. All dependencies (including the pinned `swyft==0.4.5` a
 `pytorch-lightning==1.9.5`) are declared in `pyproject.toml` and installed automatically.
 A CUDA-capable GPU is recommended for training but not required.
 
-`darksirens/` (the vendored forward-model package, see below) is tracked directly in this repo,
+`darksirens/` (the forward-model package, see below) is included directly in this repo,
 so `git clone` brings it along automatically — no separate setup step:
 
 ```bash
@@ -35,16 +35,12 @@ pip install -e .
   `checkpoints/<analysis_mode>_<N>/{*.ckpt, config.yaml}`, `csv_logs/<analysis_mode>_<N>/metrics.csv`,
   `plots_<N>/` (N is one past the highest existing slot for that run + analysis_mode, so retraining
   the same store with different settings never overwrites a previous checkpoint).
-  `outputs/nbin200_example_run/` ships a working pre-trained example (see below).
 - `mock_obs/`, `mcmc/`, `plots/` — shared fixtures and comparison MCMC chains.
 - `jobs/` — reference SLURM scripts.
-- `darksirens/` — the vendored forward-model package, originally from
-  https://gitlab.com/gantinoz/darksirens_hbi/, flattened so the package source sits directly
-  at `darksirens/` (not `darksirens/darksirens/`, which is how it ships upstream) and tracked
-  directly in this repo (its own git history was dropped) so it transfers as plain files via
-  `git clone`. Carries local scipy 1.14+ compatibility patches on top of upstream — diff against
-  a fresh clone of the gitlab repo to see them. Installed as a normal package by this repo's own
-  `pip install -e .` — not a separate step.
+- `darksirens/` — a local copy of [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/),
+  the forward model used to generate mock GW catalogs. Included directly in this repo so no
+  separate installation is needed. Contains local patches for scipy 1.14+ compatibility on top
+  of the original code.
 
 ## Running
 
@@ -63,21 +59,16 @@ hyperparameters, analysis mode) — see `configs/default.yaml` for all fields an
 `checkpoints/<analysis_mode>_<N>/` slot (printed by `train.py` when it finishes), since the
 checkpoint, csv log, and output plot for that training run are all resolved from that same slot.
 
-### Try the bundled example
+### Example: reproduce the plots
 
-`outputs/nbin200_example_run/` already has a filled store and trained checkpoints for both
-supported analysis modes (`ntot`, `ntot_shape`), so plotting works without simulating or
-training first:
+If you already have a trained run (e.g. `outputs/100k_cosmo_only/`), you can go straight to
+plotting without re-simulating or re-training:
 
 ```bash
-python scripts/plot.py --config outputs/nbin200_example_run/config.yaml --mode corner
-python scripts/plot.py --config outputs/nbin200_example_run/config_ntot.yaml --mode corner
-python scripts/plot.py --config outputs/nbin200_example_run/config_ntot.yaml --mode coverage
+python scripts/plot.py --config outputs/100k_cosmo_only/checkpoints/ntot_1/config.yaml --mode corner
+python scripts/plot.py --config outputs/100k_cosmo_only/checkpoints/ntot_shape_1/config.yaml --mode corner
+python scripts/plot.py --config outputs/100k_cosmo_only/checkpoints/ntot_shape_1/config.yaml --mode coverage
 ```
-
-(`config.yaml`/`config_ntot.yaml` describe the same store under the two
-different network architectures the example checkpoints were actually trained with — they are
-not interchangeable.)
 
 ## SLURM jobs (HPC clusters)
 
