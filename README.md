@@ -35,12 +35,12 @@ pip install -e .
   `checkpoints/<analysis_mode>_<N>/{*.ckpt, config.yaml}`, `csv_logs/<analysis_mode>_<N>/metrics.csv`,
   `plots_<N>/` (N is one past the highest existing slot for that run + analysis_mode, so retraining
   the same store with different settings never overwrites a previous checkpoint).
-- `mock_obs/` — mock observed data used as input to the inference. `mcmc/` — MCMC chains for comparison.
+- `mock_obs/` — mock observed data used as input to the inference.  
+— `mcmc/` - chains for comparison.
 - `jobs/` — reference SLURM scripts.
 - `darksirens/` — a local copy of [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/),
   the forward model used to generate mock GW catalogs. Included directly in this repo so no
-  separate installation is needed. Contains local patches for scipy 1.14+ compatibility on top
-  of the original code.
+  separate installation is needed.
 
 ## Running
 
@@ -78,5 +78,4 @@ sbatch jobs/submit_simulate.sh configs/<your_config>.yaml   # many-CPU, no GPU
 sbatch jobs/submit_train.sh configs/<your_config>.yaml      # 1 GPU
 ```
 
-Both write logs to `logs/`.
 You will likely need to adapt the `#SBATCH` headers and module/environment setup to your cluster.
