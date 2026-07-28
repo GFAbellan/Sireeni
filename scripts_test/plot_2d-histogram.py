@@ -125,7 +125,7 @@ def plot_catalog(
     )
 
     ax.set_xlim([2.3, 5.2])
-    ax.set_ylim(-2.5, -0.3)
+    ax.set_ylim(-2.5, 0.3)
     ax.set_xlabel(r"$\log_{10}(d_L/\rm{Mpc})$", fontsize=16, labelpad=10)
     ax.set_ylabel(r"$\log_{10}(\sigma_{d_L}/d_L)$", fontsize=18, labelpad=10)
     ax.tick_params(axis="both", which="major", labelsize=14)
