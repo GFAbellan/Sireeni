@@ -13,8 +13,8 @@ A GPU is recommended for training but not required.
 so `git clone` brings it along automatically — no separate setup step:
 
 ```bash
-git clone https://github.com/GFAbellan/SBI_darksirens.git
-cd SBI_darksirens
+git clone https://github.com/GFAbellan/Sireeni.git
+cd Sireeni
 pip install -e .
 ```
 
