@@ -40,7 +40,6 @@ python3.12 -m pip install -e .
   the same store with different settings never overwrites a previous checkpoint).
   `outputs/nbin200_example_run/` ships a working pre-trained example (see below).
 - `mock_obs/`, `mcmc/`, `plots/` — shared fixtures and comparison MCMC chains.
-- `notebooks/` — the original notebook this repo was restructured from, kept for reference only.
 - `jobs/` — reference SLURM scripts.
 - `darksirens/` — the vendored forward-model package, originally from
   https://gitlab.com/matmartinelli/darksirens.git, flattened so the package source sits directly
