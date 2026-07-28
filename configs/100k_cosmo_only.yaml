@@ -40,7 +40,7 @@ darksirens_specs:
 # Mock observed catalog used as the target observation
 mock_observation:
   path: mock_obs/dataset_mcmc/FIDIII_mock_catalog.txt
-  format: dl_dlerror_txt
+  format: dl_dlerror_txt  # swyft_sample: pre-computed .npy swyft dict; dl_dlerror_txt: text file with dL and dL_error columns
   generate_from_fiducial: false  # if true, generate on the fly from fiducial params
 
 # 2D histogram summary statistic binning (log10(dL) vs log10(sigma_dL/dL))
@@ -62,13 +62,13 @@ simulation:
 network:
   analysis_mode: ntot_shape  # ntot: total count only; ntot_shape: count + histogram shape
   feature_mode: split        # split: one feature per parameter; shared: shared features
-  lr: 6.8e-5
-  weight_decay: 0.0
+  lr: 6.8e-5             # learning rate
+  weight_decay: 0.0      # L2 regularization strength
   num_feat_param: 2          # number of summary features per inferred parameter
   n_layers: 1                # number of hidden layers in the ratio estimator
-  first_hidden_dim: 384
-  width_ratio: 0.8036605941258195
-  dropout_rate: 0.2
+  first_hidden_dim: 384      # width of the first hidden layer
+  width_ratio: 0.8036605941258195  # width shrinkage factor per layer
+  dropout_rate: 0.2          # fraction of neurons randomly dropped during training
   num_blocks: 4              # number of residual blocks
 # --- ntot network (commented) ---
 # network:
@@ -80,7 +80,7 @@ network:
 #   n_layers: 1
 #   first_hidden_dim: 64
 #   width_ratio: 0.893655174889312
-#   dropout_rate: 0.2
+#   dropout_rate: 0.2          # fraction of neurons randomly dropped during training
 #   num_blocks: 4
 
 # Training settings
