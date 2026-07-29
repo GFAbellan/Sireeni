@@ -1,7 +1,6 @@
 # Sireeni
 
-Simulation-based inference (SBI) pipeline to reconstruct cosmological and astrophysical parameters from Einstein Telescope dark-siren catalogs. It relies on [swyft](https://github.com/undark-lab/swyft) to perform Marginal Neural Ratio
-Estimation (MNRE) and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) package for the forward model (mock GW catalog generation).
+Sireeni [SI-ree-ni] (Finnish for Siren) is a simulation-based inference (SBI) package to reconstruct cosmological and astrophysical parameters using dark siren catalogues from the Einstein Telescope. It relies on [swyft](https://github.com/undark-lab/swyft) to perform Marginal Neural Ratio Estimation (MNRE) and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) package for the forward model (mock GW catalog generation).
 
 ## Installation
 
@@ -10,7 +9,7 @@ The package requires Python ≥ 3.9. All dependencies (including `swyft==0.4.5` 
 A GPU is recommended for training but not required.
 
 `darksirens/` (the forward-model package, see below) is included directly in this repo,
-so `git clone` brings it along automatically — no separate setup step:
+so `git clone` brings it along automatically:
 
 ```bash
 git clone https://github.com/GFAbellan/Sireeni.git
@@ -22,9 +21,9 @@ pip install -e .
 
 - `src/sireeni/` — the package: `simulator.py` (swyft.Simulator forward model),
   `networks.py` (MLP/network architectures), `plotting.py` (corner/loss/coverage plots),
-  `store_utils.py` (joblib-parallel ZarrStore filling), `config.py` (YAML config schema),
+  `store_utils.py` (ZarrStore filled with joblib-parallel), `config.py` (YAML config schema),
   `swyft_patches.py` (patches to swyft to keep custom corner plot settings).
-- `scripts/` — main scripts calling into the package: `simulate.py`, `train.py`, `plot.py`,
+- `scripts/` — main scripts calling the package: `simulate.py`, `train.py`, `plot.py`,
   `generate_mock.py`.
 - `scripts_test/` — exploratory scripts (`hparam_search.py`, `fisher_forecast.py`, `plot_soft_histogram_scan.py`,
   `plots_histograms/`).
