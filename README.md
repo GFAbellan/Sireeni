@@ -1,4 +1,6 @@
-# Sireeni
+<p align="center">
+  <img src="sireeni_logo.png" alt="Sireeni logo" width="300"/>
+</p>
 
 Sireeni [SI-ree-ni] (Finnish for Siren) is a simulation-based inference (SBI) package to reconstruct cosmological and astrophysical parameters using dark siren catalogs from the Einstein Telescope. It is built on top of the [swyft](https://github.com/undark-lab/swyft) code to perform Marginal Neural Ratio Estimation (MNRE) and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) package for the forward model (mock GW catalog generation).
 
