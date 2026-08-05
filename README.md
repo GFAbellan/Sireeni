@@ -85,13 +85,14 @@ You will likely need to adapt the `#SBATCH` headers and module/environment setup
 If you use the Sireeni package in your work, please cite the paper:
 
 ```bibtex
-@article{darksirens_sbi,
-  author = "Antinozzi G., Franco Abellán G., Sciotti D., Martinelli M.",
-  title = "{TBD}",
-  eprint = "TBD",
-  archivePrefix = "arXiv",
-  primaryClass = "astro-ph.CO",
-  year = "2026"
+@article{Antinozzi:2026hiz,
+    author = "Antinozzi, Giovanni and Franco Abell{\'a}n, Guillermo and Sciotti, Davide and Martinelli, Matteo",
+    title = "{Cosmology in the Einstein Telescope era: comparing traditional and simulation-based methods for population inference}",
+    eprint = "2608.04005",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.CO",
+    month = "8",
+    year = "2026"
 }
 ```
 
