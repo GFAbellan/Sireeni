@@ -1,6 +1,10 @@
 ![Sireeni logo](sireeni_logo.png)
 <sub>*Logo designed by Sofía Franco Oñate*</sub>
 
+[![version](https://img.shields.io/badge/version-0.0.1-blue)](https://github.com/YOUR-USER/sireeni)
+[![DOI](https://img.shields.io/badge/DOI-arXiv.2608.04005-brightgreen)](https://arxiv.org/abs/2608.04005)
+
+
 Sireeni [SI-ree-ni] (Finnish for Siren) is a simulation-based inference (SBI) package to reconstruct cosmological and astrophysical parameters using dark siren catalogs from the Einstein Telescope. It is built on top of the [swyft](https://github.com/undark-lab/swyft) code to perform Marginal Neural Ratio Estimation (MNRE) and the [darksirens](https://gitlab.com/gantinoz/darksirens_hbi/) package for the forward model (mock GW catalog generation).
 
 ## Installation
